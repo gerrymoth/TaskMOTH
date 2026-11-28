@@ -107,7 +107,7 @@ Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's pre
 | **Backup & Restore** | Choose a backup folder, back up data manually, and restore from an exported backup. Configure automatic backup **Off / Daily / Weekly** and retention (**last 7 / last 30 / keep all**). Android may delay scheduled jobs; they do not run at an exact guaranteed time. |
 | **Updates** | Check GitHub for newer TaskMOTH beta releases, review release notes and initiate a verified APK download and Android installation. You approve installation; TaskMOTH does not silently install updates. |
 | **Data Management** | Deliberately reset local TaskMOTH data, including LISTS, tasks, comments and History, with a separate confirmation step. Back up first; a reset cannot be undone without a suitable backup. |
-| **About** | View the installed app version and build number. **In development (18.18.1):** an expanded What's New section and collapsible Previous Updates history. |
+| **About** | View the installed app version and build number. **In development (18.18.1):** creator credit (**Gerry Moth / @gerrymoth**), a tappable link to the [public TaskMOTH GitHub repository](https://github.com/gerrymoth/TaskMOTH), an expanded What's New section and collapsible Previous Updates history. |
 
 ### Important data and display rules
 
