@@ -23,8 +23,8 @@ Explore TaskMOTH's features, light and dark appearance, and foldable layouts. **
 
 | | | |
 |:---:|:---:|:---:|
-| <a href="screenshots/Light%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Light%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 light mode" width="245"></a> | <a href="screenshots/Dark%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Dark%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 dark mode" width="245"></a> | <a href="screenshots/Foldables%20View.jpg"><img src="screenshots/Foldables%20View.jpg" alt="TaskMOTH foldable split-screen view" width="245"></a> |
-| **Fold 7 — Light Mode** | **Fold 7 — Dark Mode** | **Foldables View** |
+| <a href="screenshots/Light%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Light%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 light mode" width="245"></a> | <a href="screenshots/Dark%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Dark%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 dark mode" width="245"></a> |   |
+| **Fold 7 — Light Mode** | **Fold 7 — Dark Mode** |   |
 | <a href="screenshots/Light%20Mode.jpg"><img src="screenshots/Light%20Mode.jpg" alt="TaskMOTH Light Mode appearance" width="245"></a> | <a href="screenshots/Dark%20Mode.jpg"><img src="screenshots/Dark%20Mode.jpg" alt="TaskMOTH Dark Mode appearance" width="245"></a> |   |
 | **Light Mode** | **Dark Mode** |   |
 
