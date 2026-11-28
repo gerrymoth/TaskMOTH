@@ -95,6 +95,30 @@ This can support project check-ins, outstanding-action reviews, chasing dependen
 - In-app **Settings → Updates** checks official GitHub beta releases, shows release notes, downloads and verifies APKs, and opens Android's installer with your approval.
 - Existing lists and tasks were preserved during user-tested in-app upgrades on Fold 7 and Unihertz; make an independent backup before installing any beta.
 
+## ⚙️ Settings guide
+
+Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's preferences, backups and maintenance tools into seven areas. Some of the options shown below belong to **Build 18.18.1 (in development)** and are **not yet confirmed in the publicly tested 18.17.1 APK**.
+
+| Settings area | What it does |
+| --- | --- |
+| **Themes & Colours** | Choose Light, Dark or Follow System appearance. **In development (18.18.1):** select one of eight app colour themes (Red, Blue, Green, Purple, Orange, Teal, Slate, Pink) and assign a colour to each LIST. Colours help identify LISTS; urgency colours for priority flags and dates remain independent of the selected theme. |
+| **Smart Lists** | Show or hide built-in navigation views such as My Day, My Week, All Tasks, Starred and Inbox. Hiding a shortcut does **not** delete its underlying tasks. |
+| **Display** | Adjust screen orientation, status-bar visibility and physical-keyboard behaviour. **In development (18.18.1):** select device layout (Automatic, Standard phone, Foldable phone or Physical keyboard phone), manage separate folded/unfolded status-bar preferences on Fold 7, and optionally lock only the folded cover screen to portrait. |
+| **Backup & Restore** | Choose a backup folder, back up data manually, and restore from an exported backup. Configure automatic backup **Off / Daily / Weekly** and retention (**last 7 / last 30 / keep all**). Android may delay scheduled jobs; they do not run at an exact guaranteed time. |
+| **Updates** | Check GitHub for newer TaskMOTH beta releases, review release notes and initiate a verified APK download and Android installation. You approve installation; TaskMOTH does not silently install updates. |
+| **Data Management** | Deliberately reset local TaskMOTH data, including LISTS, tasks, comments and History, with a separate confirmation step. Back up first; a reset cannot be undone without a suitable backup. |
+| **About** | View the installed app version and build number. **In development (18.18.1):** an expanded What's New section and collapsible Previous Updates history. |
+
+### Important data and display rules
+
+- **Full-app restore replaces the current data**, rather than merging the selected backup into existing LISTS. Selective GROUP/LIST export and **Add to Existing** import are planned separately and must not be confused with full restore.
+- **Backups are stored in a folder you select.** If using automatic backup, check that Android still grants access to that folder. Only TaskMOTH-created backup files in that location are eligible for its retention cleanup.
+- **Full screen** hides the Android status bar. **Show status bar** keeps Android time, signal and battery icons visible. Neither setting should obscure the TaskMOTH header, back arrow or Settings gear.
+- **Physical keyboard mode** helps avoid unnecessary on-screen keyboard popups on devices such as the Unihertz Titan 2 Elite.
+- **Theme colours are decorative, not status indicators.** High priority stays red, medium priority stays amber; an unchanged non-overdue Due Date remains neutral.
+
+**Availability:** This guide combines existing Settings behaviour with the newer **18.18.1 development design** shown in current screenshots. Refer to [GitHub Releases](https://github.com/gerrymoth/TaskMOTH/releases) for the latest available APK; new behaviour is not considered released until device testing and publication are complete.
+
 ## Current development status
 
 **Build 18.17.1:** user-tested in-app GitHub update checks, download and installation on Fold 7 and Unihertz Titan 2 Elite, with existing lists and tasks preserved. **18.16.3** fixed Unihertz date/reminder picker keyboard obstruction; **18.16.2** added user-confirmed resizable unfolded split view and navigation-location restoration. Additional features remain subject to beta testing.
