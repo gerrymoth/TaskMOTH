@@ -23,9 +23,9 @@ Explore TaskMOTH's features, light and dark appearance, and foldable layouts. **
 
 | | | |
 |:---:|:---:|:---:|
-| <a href="screenshots/Light%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Light%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 light mode" width="245"></a> | <a href="screenshots/Dark%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Dark%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 dark mode" width="245"></a> |   |
+| <a href="https://raw.githubusercontent.com/gerrymoth/TaskMOTH/main/screenshots/Light%20Mode%20Fold%20Phone.jpg?version=d95a472f977c95273285b7ba28e0c59a29ec3f65"><img src="screenshots/Light%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 light mode" width="245"></a> | <a href="screenshots/Dark%20Mode%20Fold%20Phone.jpg"><img src="screenshots/Dark%20Mode%20Fold%20Phone.jpg" alt="TaskMOTH Fold 7 dark mode" width="245"></a> |   |
 | **Fold 7 — Light Mode** | **Fold 7 — Dark Mode** |   |
-| <a href="screenshots/Light%20Mode.jpg"><img src="screenshots/Light%20Mode.jpg" alt="TaskMOTH Light Mode appearance" width="245"></a> | <a href="screenshots/Dark%20Mode.jpg"><img src="screenshots/Dark%20Mode.jpg" alt="TaskMOTH Dark Mode appearance" width="245"></a> |   |
+| <a href="https://raw.githubusercontent.com/gerrymoth/TaskMOTH/main/screenshots/Light%20Mode.jpg?version=8d851881373fc255c011cca613dce9e80e88b7c1"><img src="screenshots/Light%20Mode.jpg" alt="TaskMOTH Light Mode appearance" width="245"></a> | <a href="screenshots/Dark%20Mode.jpg"><img src="screenshots/Dark%20Mode.jpg" alt="TaskMOTH Dark Mode appearance" width="245"></a> |   |
 | **Light Mode** | **Dark Mode** |   |
 
 ### Settings & Updates
