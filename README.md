@@ -4,7 +4,19 @@
 
 TaskMOTH brings lists, tasks, subtasks, reminders, priorities and ownership together in a compact, flexible interface. The app is being developed and tested especially for the **Samsung Galaxy Z Fold 7** and the **Unihertz Titan 2 Elite**.
 
-> **Status:** Active Android beta development. Latest user-tested build: **18.16.2** (27 November 2026). This is not yet a public production release.
+> **Status:** Active Android beta development. Latest user-tested build: **18.17.1** (28 November 2026). Public beta APKs are available in [GitHub Releases](https://github.com/gerrymoth/TaskMOTH/releases). This is not yet a production release.
+
+## 📱 Screenshots
+
+A look at TaskMOTH on Android, including task management, smart views and foldable layouts.
+
+| Tasks View | Task Details | My Week |
+|:---:|:---:|:---:|
+| <img src="screenshots/Tasks%20View.jpg" alt="TaskMOTH Tasks View" width="260"> | <img src="screenshots/Task%20Details.jpg" alt="TaskMOTH Task Details" width="260"> | <img src="screenshots/My%20Week.jpg" alt="TaskMOTH My Week view" width="260"> |
+| **All Tasks Filters** | **Light Mode** | **Foldables View** |
+| <img src="screenshots/All%20Tasks%20Filters.jpg" alt="TaskMOTH All Tasks filters" width="260"> | <img src="screenshots/Light%20Mode.jpg" alt="TaskMOTH Light Mode" width="260"> | <img src="screenshots/Foldables%20View.jpg" alt="TaskMOTH unfolded foldable layout" width="260"> |
+| **Settings** | **Settings → Updates** | **Check for Updates** |
+| <img src="screenshots/Settings.jpg" alt="TaskMOTH Settings" width="260"> | <img src="screenshots/Settings%20Update.jpg" alt="TaskMOTH Updates settings" width="260"> | <img src="screenshots/Check%20for%20Updates.jpg" alt="TaskMOTH checking GitHub for updates" width="260"> |
 
 ## Features
 
@@ -24,19 +36,22 @@ TaskMOTH brings lists, tasks, subtasks, reminders, priorities and ownership toge
 - **Resizable two-panel layout** on the unfolded Fold 7: drag the divider to set LISTS-panel width.
 - Remembers the chosen panel width and restores the previous LIST/Task Details location when returning to the app.
 - Physical-keyboard support and keyboard-aware editing on the Unihertz Titan 2 Elite.
-- Configurable appearance, accent colours and display preferences.
+- Configurable Light/Dark/Follow System appearance and display preferences.
 
 ### Data and backups
 - Local-first task storage; **no account or cloud connection required** for the current Android app.
 - Manual backup/restore and configurable backup settings.
-- Existing data is intended to survive in-place app upgrades; create an independent backup before installing any beta.
+- In-app **Settings → Updates** checks official GitHub beta releases, shows release notes, downloads and verifies APKs, and opens Android's installer with your approval.
+- Existing lists and tasks were preserved during user-tested in-app upgrades on Fold 7 and Unihertz; make an independent backup before installing any beta.
 
 ## Current development status
 
-**Build 18.16.2:** user-confirmed resizable unfolded split view and navigation-location restoration. Earlier **18.15.5** metadata alignment and version-display fixes are also user-confirmed. Other features remain subject to ongoing beta testing across devices.
+**Build 18.17.1:** user-tested in-app GitHub update checks, download and installation on Fold 7 and Unihertz Titan 2 Elite, with existing lists and tasks preserved. **18.16.3** fixed Unihertz date/reminder picker keyboard obstruction; **18.16.2** added user-confirmed resizable unfolded split view and navigation-location restoration. Additional features remain subject to beta testing.
 
 ## Roadmap (planned, not yet available)
 
+- **Build 18.18 — Full App Themes & Colours:** Eight selectable colour families, coordinated app-wide colours, Light/Dark/Follow System modes and individual LIST colours.
+- **Build 18.19 — Home Screen Widgets:** Resizable, interactive widgets for LISTS, LIST groups, My Day, My Week and other smart views, with task completion and tap-to-open actions.
 - **TaskMOTH website** featuring screenshots, product information and an eventual task-management web app.
 - **Account-based cloud sync** across Android devices and the browser, with offline operation and conflict resolution.
 - Secure user sign-in and synchronized LISTS, tasks, subtasks, Owners and settings.
@@ -48,9 +63,9 @@ Roadmap priorities and details may change as the app evolves.
 
 ## Beta downloads and installation
 
-[Check GitHub Releases](https://github.com/gerrymoth/TaskMOTH/releases).
+[Download the latest TaskMOTH beta from GitHub Releases](https://github.com/gerrymoth/TaskMOTH/releases).
 
-**No public APK is currently published here.** When a release is available, download only an official attached APK. Make a backup of your TaskMOTH data before testing updates; do not uninstall an existing build to fix a signature mismatch unless your data is safely backed up.
+The current user-tested release is **[TaskMOTH Beta 18.17.1](https://github.com/gerrymoth/TaskMOTH/releases/tag/v18.17.1)**. Download the attached `app-release.apk` or, if you already have a compatible signed build installed, use **Settings → Updates** to check for new releases. Download only official attached APKs. Make a backup of your TaskMOTH data before testing updates; do not uninstall an existing build to fix a signature mismatch unless your data is safely backed up.
 
 ## Help test TaskMOTH
 
