@@ -8,15 +8,16 @@ TaskMOTH brings lists, tasks, subtasks, reminders, priorities and ownership toge
 
 ## 📱 Screenshots
 
-A look at TaskMOTH on Android, including task management, smart views and foldable layouts.
+Explore TaskMOTH's task management, smart lists, settings and foldable layouts. **Click any screenshot to view it full size.**
 
-| Tasks View | Task Details | My Week |
+| | | |
 |:---:|:---:|:---:|
-| <img src="screenshots/Tasks%20View.jpg" alt="TaskMOTH Tasks View" width="260"> | <img src="screenshots/Task%20Details.jpg" alt="TaskMOTH Task Details" width="260"> | <img src="screenshots/My%20Week.jpg" alt="TaskMOTH My Week view" width="260"> |
+| <a href="screenshots/Tasks%20View.jpg"><img src="screenshots/Tasks%20View.jpg" alt="TaskMOTH Main task list" width="245"></a> | <a href="screenshots/Task%20Details.jpg"><img src="screenshots/Task%20Details.jpg" alt="TaskMOTH Task details and subtasks" width="245"></a> | <a href="screenshots/My%20Week.jpg"><img src="screenshots/My%20Week.jpg" alt="TaskMOTH Weekly smart list" width="245"></a> |
+| **Tasks View** | **Task Details** | **My Week** |
+| <a href="screenshots/All%20Tasks%20Filters.jpg"><img src="screenshots/All%20Tasks%20Filters.jpg" alt="TaskMOTH Search and filters" width="245"></a> | <a href="screenshots/Light%20Mode.jpg"><img src="screenshots/Light%20Mode.jpg" alt="TaskMOTH Light appearance" width="245"></a> | <a href="screenshots/Foldables%20View.jpg"><img src="screenshots/Foldables%20View.jpg" alt="TaskMOTH Foldable two-panel layout" width="245"></a> |
 | **All Tasks Filters** | **Light Mode** | **Foldables View** |
-| <img src="screenshots/All%20Tasks%20Filters.jpg" alt="TaskMOTH All Tasks filters" width="260"> | <img src="screenshots/Light%20Mode.jpg" alt="TaskMOTH Light Mode" width="260"> | <img src="screenshots/Foldables%20View.jpg" alt="TaskMOTH unfolded foldable layout" width="260"> |
+| <a href="screenshots/Settings.jpg"><img src="screenshots/Settings.jpg" alt="TaskMOTH Settings screen" width="245"></a> | <a href="screenshots/Settings%20Update.jpg"><img src="screenshots/Settings%20Update.jpg" alt="TaskMOTH GitHub update settings" width="245"></a> | <a href="screenshots/Check%20for%20Updates.jpg"><img src="screenshots/Check%20for%20Updates.jpg" alt="TaskMOTH Checking for new versions" width="245"></a> |
 | **Settings** | **Settings → Updates** | **Check for Updates** |
-| <img src="screenshots/Settings.jpg" alt="TaskMOTH Settings" width="260"> | <img src="screenshots/Settings%20Update.jpg" alt="TaskMOTH Updates settings" width="260"> | <img src="screenshots/Check%20for%20Updates.jpg" alt="TaskMOTH checking GitHub for updates" width="260"> |
 
 ## Features
 
