@@ -48,6 +48,40 @@ Explore TaskMOTH's features, light and dark appearance, and foldable layouts. **
 - Assign **Task Owners** with initials badges and reusable Owner entries.
 - Expand/collapse completed tasks and subtasks and the Task Details Subtasks section.
 
+### Project management with Advanced fields and History
+
+TaskMOTH is designed to help you follow work from initial planning through delivery—not just maintain a to-do list. Use a **GROUP** for a project or programme, **LISTS** for workstreams, and individual tasks and subtasks for the work to be completed. A task's **Description**, **Task Owner**, **Comments**, **Advanced** fields and **History** give you a lightweight record of who is responsible, what needs doing, important dates and what has changed.
+
+#### Task Details → Advanced: what each field means
+
+| Field | How to use it in a project |
+| --- | --- |
+| **Start Date** | Planned or actual start of the work. Setting Status to **IN PROGRESS** records the current date as the Start Date; a manually set start date is a plan and does not itself start the task. |
+| **Status** | Track progress through **NOT STARTED**, **IN PROGRESS**, **COMPLETED** and **CANCELLED**. Completing a task records its Completed Date. |
+| **Priority** | Identify urgency: **LOW** = neutral outlined flag, **MEDIUM** = amber, **HIGH** = red. |
+| **Due Date** | The original deadline or commitment. Use it for My Day / My Week scheduling and overdue tracking. |
+| **Reminder** | Set an Android reminder so an upcoming action or deadline isn't missed. |
+| **Expected Date** | The current forecast or target date. Compare this against the Due Date to see whether the plan has changed. |
+| **Completed Date** | Records when the task was completed, helping you review actual delivery against the planned dates. |
+| **Task Owner** | Assign a company, individual, or company/person combination to show who owns the work. |
+
+**Date interpretation:** In a task's compact date summary, TaskMOTH shows one date. If Due Date and Expected Date match, it shows the **Due Date in a neutral colour** until overdue. If Expected Date differs, the **Expected Date is amber** while today/future, or **red** after it passes on an unfinished task. An overdue Due Date is also **red**. These meanings are independent of the app's colour theme. Task Details → Advanced displays dates with the year, for example **Sat 28 Nov 2026**.
+
+#### Task Details → History: a change trail
+
+**History** records timestamped changes to Advanced information, such as Status, Priority, Start Date, Due Date, Expected Date, Completed Date and Reminder. Entries display the **previous value → new value**, so you can revisit when a plan changed. **Comments** are a separate place to record decisions, progress notes and updates in your own words.
+
+Example of a project task:
+
+1. Create a task in a `Site Delivery` LIST with **Due Date: 15 Dec 2026**, **Expected Date: 15 Dec 2026**, **Status: NOT STARTED** and a responsible **Task Owner**.
+2. If the forecast moves to **20 Dec 2026**, update Expected Date. The changed forecast is highlighted amber while still ahead; History records the old and new values.
+3. When work begins, set **IN PROGRESS**. When finished, set **COMPLETED** to retain a completion record.
+4. Use the History entries together with timestamped Comments to explain what changed, when, and why.
+
+This can support project check-ins, outstanding-action reviews, chasing dependencies, and a simple audit trail of delivery dates and responsibilities. **TaskMOTH is a local-first task manager**, not a replacement for a multi-user enterprise project system: account-based cloud synchronisation and collaboration are still planned.
+
+**In development for Build 18.18.1:** recording a move from one LIST to another as a timestamped History entry (for example, `LIST: Design → Delivery`). This enhancement is **not part of the currently user-tested 18.17.1 release** and remains subject to testing.
+
 ### Designed for different screens
 - Responsive layouts for folded and unfolded phones, portrait and landscape.
 - **Resizable two-panel layout** on the unfolded Fold 7: drag the divider to set LISTS-panel width.
