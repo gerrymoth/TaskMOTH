@@ -117,18 +117,18 @@ Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's pre
 - **Physical keyboard mode** helps avoid unnecessary on-screen keyboard popups on devices such as the Unihertz Titan 2 Elite.
 - **Theme colours are decorative, not status indicators.** High priority stays red, medium priority stays amber; an unchanged non-overdue Due Date remains neutral.
 
-**Availability:** The latest published APK is **[TaskMOTH Beta 18.18.7](https://github.com/gerrymoth/TaskMOTH/releases/tag/v18.18.7)**. Some device-specific behaviour and the automatic scroll when expanding subtasks near the bottom of a LIST still need additional tester feedback.
+**Availability:** The latest published APK is **[TaskMOTH Beta 18.18.7](https://github.com/gerrymoth/TaskMOTH/releases/tag/v18.18.7)**. The automatic scroll when expanding subtasks near the bottom of a LIST has now been confirmed working by the developer. Further device-specific regression testing is welcome.
 
 ## Current development status
 
-**Published Beta 18.18.7:** introduces eight app colour themes, individual LIST colours, refined date and Advanced fields, editable Completed Date, timestamped LIST-move History, updated About credits, and improved drag feedback for tasks and LISTS within GROUPS. The user has confirmed the Task View drag feedback, manual Completed Date behaviour, and LIST-within-GROUP drag feedback. **Automatic subtask-expansion scrolling and other device/layout combinations require further verification.**
+**Published Beta 18.18.7:** introduces eight app colour themes, individual LIST colours, refined date and Advanced fields, editable Completed Date, timestamped LIST-move History, updated About credits, and improved drag feedback for tasks and LISTS within GROUPS. The user has confirmed the Task View drag feedback, manual Completed Date behaviour, and LIST-within-GROUP drag feedback. **Automatic subtask-expansion scrolling is also user-confirmed working.** Other device/layout combinations remain open for broader beta testing.
 
 **Previously tested Beta 18.17.1:** in-app GitHub update checks, download and installation on Fold 7 and Unihertz Titan 2 Elite, with existing lists and tasks preserved. **18.16.3** fixed Unihertz date/reminder picker keyboard obstruction; **18.16.2** introduced resizable unfolded split view and navigation restoration.
 
 ## Roadmap (planned, not yet available)
 
 - **Additional drag-and-drop consistency:** Extend the confirmed live lift/highlight and moving-neighbour preview to remaining supported drag surfaces; GROUP blocks, Task Owners and other collections require their own checks.
-- **Expanded subtask auto-scroll:** Additional verification on Fold 7 and Unihertz when expanding the final task above the fixed Add a task control.
+- **Expanded subtask auto-scroll:** Available in Beta 18.18.7 and confirmed working; continue broader device and edge-case testing.
 - **Build 18.19 — Home Screen Widgets:** Resizable, interactive widgets for LISTS, LIST groups, My Day, My Week and other smart views, with task completion and tap-to-open actions.
 - **TaskMOTH website** featuring screenshots, product information and an eventual task-management web app.
 - **Account-based cloud sync** across Android devices and the browser, with offline operation and conflict resolution.
