@@ -126,6 +126,7 @@ Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's pre
 ## Roadmap (planned, not yet available)
 
 - **Build 18.18 — Full App Themes & Colours:** Eight selectable colour families, coordinated app-wide colours, Light/Dark/Follow System modes and individual LIST colours.
+- **Build 18.18.3 (in development, not released) — Task drag feedback:** Task View drag-and-drop gains lifted selection highlighting and a live preview that shifts neighbouring tasks, following the existing subtask drag interaction. Consistent drag feedback is a design standard for future MOTH apps; other drag surfaces are not yet all updated.
 - **Build 18.19 — Home Screen Widgets:** Resizable, interactive widgets for LISTS, LIST groups, My Day, My Week and other smart views, with task completion and tap-to-open actions.
 - **TaskMOTH website** featuring screenshots, product information and an eventual task-management web app.
 - **Account-based cloud sync** across Android devices and the browser, with offline operation and conflict resolution.
