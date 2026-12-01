@@ -1,0 +1,159 @@
+name: Publish release announcement
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: release-announcement-${{ github.event.release.id }}
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Announce public APK release through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.request
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              release = json.load(event_file)["release"]
+          apks = [
+              asset for asset in release["assets"]
+              if asset["name"].lower().endswith(".apk") and asset["state"] == "uploaded"
+          ]
+          if not apks:
+              print("Skipped: this release has no uploaded APK.")
+              raise SystemExit(0)
+
+          def public_download(asset):
+              request = urllib.request.Request(
+                  asset["browser_download_url"], headers={"Range": "bytes=0-3"}
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      return response.read(4) == b"PK\x03\x04"
+              except (OSError, ValueError):
+                  return False
+
+          if not any(public_download(asset) for asset in apks):
+              raise SystemExit("No uploaded APK could be verified as publicly downloadable.")
+
+          key = os.environ.get("BUFFER_API_KEY")
+          if not key:
+              raise SystemExit("BUFFER_API_KEY is missing from this repository.")
+
+          def buffer_request(query, variables=None):
+              request = urllib.request.Request(
+                  "https://api.buffer.com",
+                  data=json.dumps({"query": query, "variables": variables or {}}).encode(),
+                  headers={
+                      "Authorization": "Bearer " + key,
+                      "Content-Type": "application/json",
+                      "User-Agent": "MOTHApps-Release-Announcement",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      result = json.load(response)
+              except urllib.error.HTTPError as error:
+                  raise RuntimeError(f"Buffer returned HTTP {error.code}.") from None
+              except (OSError, ValueError):
+                  raise RuntimeError("Buffer request did not return valid JSON.") from None
+              if result.get("errors") or not result.get("data"):
+                  raise RuntimeError("Buffer rejected the GraphQL request.")
+              return result["data"]
+
+          organizations = buffer_request("{ account { organizations { id } } }")["account"]["organizations"]
+          targets = {"twitter": [], "threads": [], "facebook": []}
+          for organization in organizations:
+              org_id = organization["id"]
+              channels = buffer_request(
+                  "query ($id: OrganizationId!) { channels(input: { organizationId: $id }) "
+                  "{ id name displayName service type isDisconnected isLocked } }",
+                  {"id": org_id},
+              )["channels"]
+              for channel in channels:
+                  service = channel["service"]
+                  if service not in targets or (service == "facebook" and channel["type"] != "page"):
+                      continue
+                  names = {
+                      re.sub(r"[^a-z0-9]", "", (channel[field] or "").lower())
+                      for field in ("name", "displayName")
+                  }
+                  if names & {"mothapps", "themothapps"}:
+                      targets[service].append((org_id, channel))
+
+          if any(len(matches) != 1 for matches in targets.values()):
+              raise SystemExit("Expected one MOTHApps match for each of X, Threads and Facebook Page.")
+
+          release_url = release["html_url"]
+          app = os.environ["GITHUB_REPOSITORY"].split("/", 1)[1]
+          title = f"{app} {release['tag_name']} is available for Android."
+          if len(title) > 130:
+              title = title[:129] + "…"
+          highlight = next(
+              (" ".join(line.strip().lstrip("-* ").split())
+               for line in (release.get("body") or "").splitlines()
+               if line.strip() and not line.lstrip().startswith(("#", "<", chr(96), "!["))),
+              "",
+          )
+          if len(highlight) > 65:
+              highlight = highlight[:64].rstrip() + "…"
+          post = "\n".join(filter(None, [title, highlight, f"Download and release notes: {release_url}"]))
+
+          def existing_post(org_id, channel_id):
+              cursor = None
+              while True:
+                  page = buffer_request(
+                      "query ($input: PostsInput!, $after: String) { posts(first: 100, after: $after, "
+                      "input: $input) { edges { node { text status } } pageInfo { hasNextPage endCursor } } }",
+                      {"input": {"organizationId": org_id, "filter": {"channelIds": [channel_id]}},
+                       "after": cursor},
+                  )["posts"]
+                  for edge in page["edges"]:
+                      node = edge["node"]
+                      if release_url in (node["text"] or "").split():
+                          return node["status"]
+                  if not page["pageInfo"]["hasNextPage"]:
+                      return None
+                  cursor = page["pageInfo"]["endCursor"]
+
+          failures = []
+          for service, [(org_id, channel)] in targets.items():
+              try:
+                  status = existing_post(org_id, channel["id"])
+                  if status in {"sent", "scheduled", "sending", "buffer"}:
+                      print(f"{service}: Buffer already has this announcement ({status}).")
+                      continue
+                  if status is not None:
+                      raise RuntimeError("Review the existing announcement in Buffer before retrying.")
+                  if channel["isDisconnected"] or channel["isLocked"]:
+                      raise RuntimeError("The approved Buffer channel is disconnected or locked.")
+                  result = buffer_request(
+                      "mutation ($input: CreatePostInput!) { createPost(input: $input) "
+                      "{ __typename ... on PostActionSuccess { post { id } } } }",
+                      {"input": {"channelId": channel["id"], "text": post, "assets": [],
+                                 "needsApproval": False, "schedulingType": "automatic", "mode": "shareNow"}},
+                  )["createPost"]
+                  if result["__typename"] != "PostActionSuccess":
+                      raise RuntimeError(f"Buffer declined the announcement ({result['__typename']}).")
+                  print(f"{service}: Buffer accepted the announcement for publishing.")
+              except RuntimeError as error:
+                  failures.append(service)
+                  print(f"{service}: {error}")
+
+          if failures:
+              raise SystemExit("Review these channels in Buffer: " + ", ".join(failures))
+          PY
