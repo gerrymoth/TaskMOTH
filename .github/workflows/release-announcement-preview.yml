@@ -1,0 +1,105 @@
+name: Release announcement preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify Buffer access and preview announcement
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import html
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          def request_json(url, token, payload=None):
+              request = urllib.request.Request(
+                  url,
+                  data=None if payload is None else json.dumps(payload).encode(),
+                  headers={
+                      "Authorization": "Bearer " + token,
+                      "Content-Type": "application/json",
+                      "User-Agent": "MOTHApps-Release-Preview",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.load(response)
+
+          def buffer_query(key, query):
+              result = request_json("https://api.buffer.com", key, {"query": query})
+              if result.get("errors") or not result.get("data"):
+                  raise SystemExit("Buffer rejected the read-only API query.")
+              return result["data"]
+
+          key = os.environ.get("BUFFER_API_KEY")
+          if not key:
+              raise SystemExit("Add BUFFER_API_KEY to this repository's Actions secrets.")
+
+          try:
+              account = buffer_query(key, "{ account { organizations { id } } }")
+              organizations = (account.get("account") or {}).get("organizations") or []
+              channel_count = 0
+              for organization in organizations:
+                  organization_id = json.dumps(organization["id"])
+                  data = buffer_query(
+                      key,
+                      "{ channels(input: { organizationId: " + organization_id + " }) { id } }",
+                  )
+                  channel_count += len(data["channels"])
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Buffer request failed (HTTP {error.code}).") from None
+
+          repository = os.environ["GITHUB_REPOSITORY"]
+          app = repository.split("/", 1)[1]
+          release_page = f"https://github.com/{repository}/releases"
+          try:
+              release = request_json(
+                  f"https://api.github.com/repos/{repository}/releases/latest",
+                  os.environ["GH_TOKEN"],
+              )
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise SystemExit(f"GitHub release lookup failed (HTTP {error.code}).") from None
+              release = None
+
+          assets = [] if not release else [
+              asset for asset in release["assets"]
+              if asset["name"].lower().endswith(".apk") and asset["state"] == "uploaded"
+          ]
+
+          if release and assets:
+              title = f"{app} {release['tag_name']} is available for Android."
+              link = release["html_url"]
+              notes = (release.get("body") or "").strip()
+              highlight = next(
+                  (line.strip().lstrip("-* ").strip() for line in notes.splitlines()
+                   if line.strip() and not line.lstrip().startswith(("#", "<", "```"))),
+                  "",
+              )
+              if len(highlight) > 80:
+                  highlight = highlight[:77].rstrip() + "…"
+              post = "\n".join(filter(None, [title, highlight, f"Download and release notes: {link}"]))
+              download = ", ".join(asset["browser_download_url"] for asset in assets)
+          else:
+              post = f"{app} vX.Y.Z is available for Android.\nDownload and release notes: {release_page}"
+              download = "Example only. The latest stable release has no uploaded APK or is unavailable."
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Release announcement preview\n\n")
+              summary.write(f"Buffer API authenticated. Connected channels found: {channel_count}.\n\n")
+              summary.write("Channel names and IDs are omitted from this public run summary.\n\n")
+              summary.write(f"<pre>{html.escape(post)}</pre>\n\n")
+              summary.write(f"**APK:** {html.escape(download)}\n")
+          PY
