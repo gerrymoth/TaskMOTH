@@ -141,14 +141,23 @@ jobs:
                       raise RuntimeError("Review the existing announcement in Buffer before retrying.")
                   if channel["isDisconnected"] or channel["isLocked"]:
                       raise RuntimeError("The approved Buffer channel is disconnected or locked.")
+                  post_input = {
+                      "channelId": channel["id"], "text": post, "assets": [],
+                      "needsApproval": False, "schedulingType": "automatic", "mode": "shareNow",
+                  }
+                  # Facebook Pages require the channel-specific post type.
+                  if service == "facebook":
+                      post_input["metadata"] = {"facebook": {"type": "post"}}
                   result = buffer_request(
                       "mutation ($input: CreatePostInput!) { createPost(input: $input) "
-                      "{ __typename ... on PostActionSuccess { post { id } } } }",
-                      {"input": {"channelId": channel["id"], "text": post, "assets": [],
-                                 "needsApproval": False, "schedulingType": "automatic", "mode": "shareNow"}},
+                      "{ __typename ... on PostActionSuccess { post { id } } "
+                      "... on MutationError { message } } }",
+                      {"input": post_input},
                   )["createPost"]
                   if result["__typename"] != "PostActionSuccess":
-                      raise RuntimeError(f"Buffer declined the announcement ({result['__typename']}).")
+                      detail = " ".join(str(result.get("message") or "No detail returned").split())
+                      detail = detail.replace(key, "[redacted]")
+                      raise RuntimeError(f"Buffer declined the announcement ({result['__typename']}): {detail[:500]}")
                   print(f"{service}: Buffer accepted the announcement for publishing.")
               except RuntimeError as error:
                   failures.append(service)
