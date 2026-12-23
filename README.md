@@ -4,7 +4,9 @@
 
 TaskMOTH brings lists, tasks, subtasks, reminders, priorities and ownership together in a compact, flexible interface. The app is being developed and tested especially for the **Samsung Galaxy Z Fold 7** and the **Unihertz Titan 2 Elite**.
 
-> **Status:** Active Android beta development. Latest user-tested build: **18.17.1** (28 November 2026). Public beta APKs are available in [GitHub Releases](https://github.com/gerrymoth/TaskMOTH/releases). This is not yet a production release.
+> **Status:** Active Android beta development. The [latest public release](https://github.com/gerrymoth/TaskMOTH/releases/latest) is available to download, with continued testing and improvements.
+
+**[Download the latest official TaskMOTH release](https://github.com/gerrymoth/TaskMOTH/releases/latest)** · [Visit the MOTHApps website](https://themoth.co.uk/)
 
 ## 📱 Screenshots
 
@@ -44,7 +46,7 @@ Explore TaskMOTH's features, light and dark appearance, and foldable layouts. **
 - Use **INBOX**, **My Day**, **My Week**, **All Tasks** and **Starred** smart views.
 - Search and filter tasks, with compact status information in LIST View.
 - Track **Start Date**, **Due Date**, **Expected Date**, **Completed Date**, **Status** and **Priority**.
-- Set local reminders, add descriptions, and record timestamped Comments and change History.
+- Set local reminders, create recurring tasks with flexible repeat rules, add descriptions, and record timestamped Comments and change History.
 - Assign **Task Owners** with initials badges and reusable Owner entries.
 - Expand/collapse completed tasks and subtasks and the Task Details Subtasks section.
 
@@ -62,7 +64,7 @@ TaskMOTH is designed to help you follow work from initial planning through deliv
 | **Due Date** | The original deadline or commitment. Use it for My Day / My Week scheduling and overdue tracking. |
 | **Reminder** | Set an Android reminder so an upcoming action or deadline isn't missed. |
 | **Expected Date** | The current forecast or target date. Compare this against the Due Date to see whether the plan has changed. |
-| **Completed Date** | Editable in Beta 18.18.7: select the actual completion date (including a past date) to mark the task COMPLETED and move it to the Completed section. |
+| **Completed Date** | Editable: select the actual completion date (including a past date) to mark the task COMPLETED and move it to the Completed section. |
 | **Task Owner** | Assign a company, individual, or company/person combination to show who owns the work. |
 
 **Date interpretation:** In a task's compact date summary, TaskMOTH shows one date. If Due Date and Expected Date match, it shows the **Due Date in a neutral colour** until overdue. If Expected Date differs, the **Expected Date is amber** while today/future, or **red** after it passes on an unfinished task. An overdue Due Date is also **red**. These meanings are independent of the app's colour theme. Task Details → Advanced displays dates with the year, for example **Sat 28 Nov 2026**.
@@ -80,7 +82,7 @@ Example of a project task:
 
 This can support project check-ins, outstanding-action reviews, chasing dependencies, and a simple audit trail of delivery dates and responsibilities. **TaskMOTH is a local-first task manager**, not a replacement for a multi-user enterprise project system: account-based cloud synchronisation and collaboration are still planned.
 
-**Available in Beta 18.18.7:** moving a task from one LIST to another creates a timestamped History entry (for example, `LIST: Design → Delivery`). You can also select **Completed Date** manually in Advanced; choosing a date marks the task COMPLETED and retains the date selected.
+Moving a task from one LIST to another creates a timestamped History entry (for example, `LIST: Design → Delivery`). You can also select **Completed Date** manually in Advanced; choosing a date marks the task COMPLETED and retains the date selected.
 
 ### Designed for different screens
 - Responsive layouts for folded and unfolded phones, portrait and landscape.
@@ -92,22 +94,22 @@ This can support project check-ins, outstanding-action reviews, chasing dependen
 ### Data and backups
 - Local-first task storage; **no account or cloud connection required** for the current Android app.
 - Manual backup/restore and configurable backup settings.
-- In-app **Settings → Updates** checks official GitHub beta releases, shows release notes, downloads and verifies APKs, and opens Android's installer with your approval.
-- Existing lists and tasks were preserved during user-tested in-app upgrades on Fold 7 and Unihertz; make an independent backup before installing any beta.
+- In-app **Settings → Updates** checks official GitHub releases, shows release notes, downloads and verifies APKs, and opens Android's installer with your approval.
+- Existing lists and tasks were preserved during user-tested in-app upgrades on Fold 7 and Unihertz; make an independent backup before installing an update.
 
 ## ⚙️ Settings guide
 
-Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's preferences, backups and maintenance tools into seven areas. These settings are described for the currently published **Beta 18.18.7**, including the new themes, colours and About information. Device compatibility continues to be assessed during beta testing.
+Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's preferences, backups and maintenance tools into seven areas. These settings include themes, colours and About information. Device compatibility continues to be assessed during testing.
 
 | Settings area | What it does |
 | --- | --- |
-| **Themes & Colours** | Choose Light, Dark or Follow System appearance. **Beta 18.18.7:** select one of eight app colour themes (Red, Blue, Green, Purple, Orange, Teal, Slate, Pink) and assign a colour to each LIST. Colours help identify LISTS; urgency colours for priority flags and dates remain independent of the selected theme. |
+| **Themes & Colours** | Choose Light, Dark or Follow System appearance. Select one of eight app colour themes (Red, Blue, Green, Purple, Orange, Teal, Slate, Pink) and assign a colour to each LIST. Colours help identify LISTS; urgency colours for priority flags and dates remain independent of the selected theme. |
 | **Smart Lists** | Show or hide built-in navigation views such as My Day, My Week, All Tasks, Starred and Inbox. Hiding a shortcut does **not** delete its underlying tasks. |
-| **Display** | Adjust screen orientation, status-bar visibility and physical-keyboard behaviour. **Beta 18.18.7:** select device layout (Automatic, Standard phone, Foldable phone or Physical keyboard phone), manage separate folded/unfolded status-bar preferences on Fold 7, and optionally lock only the folded cover screen to portrait. |
+| **Display** | Adjust screen orientation, status-bar visibility and physical-keyboard behaviour. Select device layout (Automatic, Standard phone, Foldable phone or Physical keyboard phone), manage separate folded/unfolded status-bar preferences on Fold 7, and optionally lock only the folded cover screen to portrait. |
 | **Backup & Restore** | Choose a backup folder, back up data manually, and restore from an exported backup. Configure automatic backup **Off / Daily / Weekly** and retention (**last 7 / last 30 / keep all**). Android may delay scheduled jobs; they do not run at an exact guaranteed time. |
-| **Updates** | Check GitHub for newer TaskMOTH beta releases, review release notes and initiate a verified APK download and Android installation. You approve installation; TaskMOTH does not silently install updates. |
+| **Updates** | Check GitHub for newer TaskMOTH releases, review release notes and initiate a verified APK download and Android installation. You approve installation; TaskMOTH does not silently install updates. |
 | **Data Management** | Deliberately reset local TaskMOTH data, including LISTS, tasks, comments and History, with a separate confirmation step. Back up first; a reset cannot be undone without a suitable backup. |
-| **About** | View the installed app version and build number. **Beta 18.18.7:** creator credit (**Gerry Moth / @gerrymoth**), a tappable link to the [public TaskMOTH GitHub repository](https://github.com/gerrymoth/TaskMOTH), an expanded What's New section and collapsible Previous Updates history. |
+| **About** | View the installed app version and build number, creator credit (**Gerry Moth / @gerrymoth**), a tappable link to the [public TaskMOTH GitHub repository](https://github.com/gerrymoth/TaskMOTH), an expanded What's New section and collapsible Previous Updates history. |
 
 ### Important data and display rules
 
@@ -117,20 +119,22 @@ Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's pre
 - **Physical keyboard mode** helps avoid unnecessary on-screen keyboard popups on devices such as the Unihertz Titan 2 Elite.
 - **Theme colours are decorative, not status indicators.** High priority stays red, medium priority stays amber; an unchanged non-overdue Due Date remains neutral.
 
-**Availability:** The latest published APK is **[TaskMOTH Beta 18.18.7](https://github.com/gerrymoth/TaskMOTH/releases/tag/v18.18.7)**. The automatic scroll when expanding subtasks near the bottom of a LIST has now been confirmed working by the developer. Further device-specific regression testing is welcome.
+Further device-specific regression testing is welcome.
 
-## Current development status
+## Home screen widgets
 
-**Published Beta 18.18.7:** introduces eight app colour themes, individual LIST colours, refined date and Advanced fields, editable Completed Date, timestamped LIST-move History, updated About credits, and improved drag feedback for tasks and LISTS within GROUPS. The user has confirmed the Task View drag feedback, manual Completed Date behaviour, and LIST-within-GROUP drag feedback. **Automatic subtask-expansion scrolling is also user-confirmed working.** Other device/layout combinations remain open for broader beta testing.
+- Resizable, interactive home screen widgets for tasks and lists.
+- Complete tasks from supported widgets and open TaskMOTH to see details.
+- Quickly add a task and refresh the widget.
 
-**Previously tested Beta 18.17.1:** in-app GitHub update checks, download and installation on Fold 7 and Unihertz Titan 2 Elite, with existing lists and tasks preserved. **18.16.3** fixed Unihertz date/reminder picker keyboard obstruction; **18.16.2** introduced resizable unfolded split view and navigation restoration.
+## Current release highlights
+
+The public v1.18.20.10 release introduced recurring tasks, building on the earlier home screen widgets, themes, date and history tools, and foldable and tablet layout improvements. See the [latest release notes](https://github.com/gerrymoth/TaskMOTH/releases/latest) for the current version and changes.
 
 ## Roadmap (planned, not yet available)
 
 - **Additional drag-and-drop consistency:** Extend the confirmed live lift/highlight and moving-neighbour preview to remaining supported drag surfaces; GROUP blocks, Task Owners and other collections require their own checks.
-- **Expanded subtask auto-scroll:** Available in Beta 18.18.7 and confirmed working; continue broader device and edge-case testing.
-- **Build 18.19 — Home Screen Widgets:** Resizable, interactive widgets for LISTS, LIST groups, My Day, My Week and other smart views, with task completion and tap-to-open actions.
-- **TaskMOTH website** featuring screenshots, product information and an eventual task-management web app.
+- **TaskMOTH web app** for access from a browser, alongside the existing [MOTHApps website](https://themoth.co.uk/).
 - **Account-based cloud sync** across Android devices and the browser, with offline operation and conflict resolution.
 - Secure user sign-in and synchronized LISTS, tasks, subtasks, Owners and settings.
 - Reusable **templates** for projects and task collections.
@@ -139,11 +143,13 @@ Open **Settings** using the gear icon. The Settings screen groups TaskMOTH's pre
 
 Roadmap priorities and details may change as the app evolves.
 
-## Beta downloads and installation
+## Downloads and installation
 
-[Download the latest TaskMOTH beta from GitHub Releases](https://github.com/gerrymoth/TaskMOTH/releases).
+[Download the latest official TaskMOTH release](https://github.com/gerrymoth/TaskMOTH/releases/latest).
 
-The latest published release is **[TaskMOTH Beta 18.18.7](https://github.com/gerrymoth/TaskMOTH/releases/tag/v18.18.7)**. Download the attached `app-release.apk` or, if you already have a compatible signed build installed, use **Settings → Updates** to check for new releases. Download only official attached APKs. Make a backup of your TaskMOTH data before testing updates; do not uninstall an existing build to fix a signature mismatch unless your data is safely backed up.
+Download the attached APK or, if you already have a compatible signed build installed, use **Settings → Updates** to check for new releases. Download only official attached APKs. Release notes and any published integrity checksum are on the release page. Make a backup of your TaskMOTH data before upgrading; do not uninstall an existing build to fix a signature mismatch unless your data is safely backed up.
+
+[All TaskMOTH releases](https://github.com/gerrymoth/TaskMOTH/releases) · [MOTHApps website](https://themoth.co.uk/)
 
 ## Help test TaskMOTH
 
